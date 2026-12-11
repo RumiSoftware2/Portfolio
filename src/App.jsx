@@ -1,6 +1,7 @@
 import Navbar from './components/Navbar';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
+import Experience from './pages/Experience';
 import fotoPerfil from './assets/foto-perfil.png';
 import { motion } from 'framer-motion';
 import { Github, Youtube, Linkedin } from 'lucide-react';
@@ -62,7 +63,7 @@ function App() {
             >
               <img
                 src={fotoPerfil}
-                alt="Foto de perfil"
+                alt="Sebastian Mendoza Duitama"
                 className="w-40 h-48 md:w-72 md:h-[400px] object-contain border-4 border-white dark:border-gray-700 shadow-2xl rounded-2xl bg-white dark:bg-gray-800"
               />
             </motion.div>
@@ -82,12 +83,26 @@ function App() {
                 Sebastian Mendoza Duitama
               </motion.h1>
               <motion.p
-                className="text-base xs:text-lg md:text-xl text-gray-700 dark:text-gray-300 max-w-xs md:max-w-xl"
+                className="text-sm sm:text-base font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-300"
                 variants={heroVariants}
-                custom={2.4}
+                custom={2.3}
               >
-                Tecnólogo en Análisis y Desarrollo de Software del SENA, estudiante de Ingeniería de Sistemas en la Fundación Universitaria del Área Andina y de Licenciatura en Matemáticas en la Universidad Pedagógica Nacional. Mi formación integra conocimientos en desarrollo de software, pensamiento lógico-matemático y resolución de problemas. Cuento con experiencia en proyectos académicos y personales relacionados con la creación de soluciones tecnológicas, utilizando herramientas como Python y React.
+                Entry-Level IT Support · Help Desk Level 1 · Application Support
               </motion.p>
+              <motion.p
+                className="text-base xs:text-lg text-gray-700 dark:text-gray-300 max-w-xs md:max-w-xl leading-relaxed"
+                variants={heroVariants}
+                custom={2.5}
+              >
+                Software Development Technologist and Systems Engineering student with 4+ years of customer-facing experience. I build Python and React applications and REST APIs, and bring clear communication, analytical thinking, and structured problem-solving to IT support.
+              </motion.p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Bogotá, Colombia · English: B1 certified · Open to remote roles</p>
+              <a
+                href="#contacto"
+                className="inline-flex items-center rounded-full bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3 font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+              >
+                Get in touch
+              </a>
               {/* Redes sociales grandes */}
               <motion.div
                 className="flex gap-4 md:gap-6 mt-2"
@@ -115,6 +130,9 @@ function App() {
             </motion.div>
           </div>
         </section>
+
+        {/* EXPERIENCE */}
+        <Experience />
 
         {/* PROYECTOS */}
         <motion.div

@@ -16,9 +16,10 @@ function Navbar() {
   }, []);
 
   const navItems = [
-    { id: 'inicio', label: 'Inicio' },
-    { id: 'proyectos', label: 'Proyectos' },
-    { id: 'contacto', label: 'Contacto' }
+    { id: 'inicio', label: 'Home' },
+    { id: 'experiencia', label: 'Experience' },
+    { id: 'proyectos', label: 'Projects' },
+    { id: 'contacto', label: 'Contact' }
   ];
 
   const scrollToSection = (sectionId) => {
@@ -57,7 +58,7 @@ function Navbar() {
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.2 }}
           >
-            MiPortafolio
+            Sebastian Mendoza
           </motion.h1>
 
           {/* Desktop Menu */}
@@ -85,12 +86,11 @@ function Navbar() {
           {/* Mobile Menu Button */}
           <motion.button
             className="md:hidden p-2 rounded-lg bg-white/20 dark:bg-gray-800/20 backdrop-blur-sm z-50"
-            onClick={() => {
-              console.log('Menu button clicked, current state:', open); // Debug log
-              setOpen(!open);
-            }}
+            onClick={() => setOpen(!open)}
             whileTap={{ scale: 0.95 }}
-            aria-label="Toggle menu"
+            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
           >
             <AnimatePresence mode="wait">
               {open ? (
@@ -122,6 +122,7 @@ function Navbar() {
         <AnimatePresence>
           {open && (
             <motion.div
+              id="mobile-navigation"
               className="md:hidden absolute top-full left-0 right-0 z-40"
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -132,10 +133,7 @@ function Navbar() {
                 {navItems.map((item, index) => (
                   <motion.button
                     key={item.id}
-                    onClick={() => {
-                      console.log('Mobile menu item clicked:', item.id); // Debug log
-                      scrollToSection(item.id);
-                    }}
+                    onClick={() => scrollToSection(item.id)}
                     className="block w-full text-left px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-gray-800 font-medium transition-all duration-200 active:bg-blue-100 dark:active:bg-gray-700"
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}

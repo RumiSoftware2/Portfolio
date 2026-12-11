@@ -4,68 +4,63 @@ import { ExternalLink, Github, Play, Code, Users, Shield, Zap } from 'lucide-rea
 function Projects() {
   const proyectos = [
     {
-      titulo: "RUMI Personal",
-      descripcion: "Plataforma educativa para facilitar el aprendizaje autodidacta y la gestión de cursos en línea desarrollada como proyecto productivo para Tecnólogo en análisis y desarrollo de software del SENA. Permite a estudiantes acceder a lecciones en video, realizar quizzes interactivos y hacer seguimiento de su progreso.",
-      tecnologias: ["React", "Node.js", "MongoDB", "JWT", "Tailwind CSS"],
+      titulo: "RUMI Educational Platform",
+      descripcion: "An educational technology project with interactive learning resources and numerical and symbolic computation, developed with React and Python.",
+      tecnologias: ["React", "Python", "FastAPI", "NumPy", "SymPy"],
       imagen: "/projects/rumi.png",
       link: "https://github.com/RumiSoftware2/RUMI-educational-platform",
       demo: "https://rumieducation.vercel.app/",
       status: "ready",
       features: [
-        "Autenticación segura con JWT",
-        "Control de roles (estudiante/docente)",
-        "Pagos integrados (Wompi)",
-        "Gestión de cursos y lecciones",
-        "Quizzes interactivos",
-        "Seguimiento de progreso"
+        "Interactive learning resources",
+        "Numerical and symbolic computation",
+        "React frontend and Python API"
         
         
       ]
     },
     {
-      titulo: "Tutor IA",
-      descripcion: "Plataforma de tutoría con inteligencia artificial. El frontend está desplegado en Vercel y el backend en Render; al estar inactivo, el servidor puede tardar en despertar al primer uso.",
-      tecnologias: ["Inteligencia Artificial", "Frontend en Vercel", "Backend en Render"],
+      titulo: "AI Mathematics Tutor",
+      descripcion: "An AI-powered mathematics tutor with a FastAPI backend for document uploads, validation, text extraction, and context-aware queries. The frontend is hosted on Vercel and the backend on Render, where it may take a moment to wake after inactivity.",
+      tecnologias: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "Alembic", "JWT", "Pytest"],
       imagen: "/projects/zeusIA.png",
       link: "https://github.com/RumiSoftware2/tutorIA",
       demo: "https://tutor-ia-sand.vercel.app/",
       status: "ready",
       features: [
-        "Tutoría con inteligencia artificial",
-        "Frontend desplegado en Vercel",
-        "Backend desplegado en Render"
+        "PDF, DOCX, and PPTX upload and validation",
+        "Text extraction and chunking for contextual queries",
+        "JWT authentication, database migrations, and automated tests"
       ]
     },
     {
-      titulo: "Cálculo de N-males",
-      descripcion: "Aplicación web de cálculo de números n-males desarrollada en Python para la monitoria de Sistemas Númericos Universidad Pedagogica Nacional. Permite operar en cualquier base y simula procesos matemáticos con KaTeX para visualización paso a paso. Integrada con backend en FastAPI, NumPy y SymPy, y frontend en React con Framer Motion, destacando aprendizaje matemático.",
-      tecnologias: ["Python", "IA/ML", "Microservicios", "APIs"],
+      titulo: "N-Mal Number Systems Tools",
+      descripcion: "A set of interactive tools developed for Numerical Systems tutoring at the National Pedagogical University. It supports base conversions and continued fractions, with step-by-step mathematical rendering.",
+      tecnologias: ["React", "Python", "FastAPI", "NumPy", "SymPy", "KaTeX"],
       imagen: "/projects/nmal2.png",
       link: "https://github.com/RumiSoftware2/nmal_fraccion",
       demo: "https://nmal-fraccion.vercel.app/",
       status: "ready",
       features: [
-        "Frontend con React y Framer Motion para visualización interactiva",
-        "Simulación de procesos matemáticos con KaTeX",
-        "Integración con FastAPI (APIs, lógica, endpoints) ",
-        "Soporte y experiencia educativa",
-        "Microservicio en Python"
+        "Nine tools for number systems and base conversions",
+        "Continued fraction calculations and simulations",
+        "Interactive mathematical explanations"
       ]
     },
     {
-      titulo: "Galeria de microproyectos",
-      descripcion: "Explora una colección de proyectos de desarrollo de software presentados de forma interactiva. Cada tarjeta resume el objetivo, las tecnologías utilizadas y las habilidades aplicadas, permitiendo acceder rápidamente a más detalles de cada implementación.",
-      tecnologias: ["React", "Vibe Coding", "Git Actions", "Node", "Python","Javascript","Math"],
+      titulo: "Mini Projects Gallery",
+      descripcion: "An interactive collection of small software projects, highlighting their goals, technologies, and implementation details.",
+      tecnologias: ["React", "GitHub Actions", "Node.js", "Python", "JavaScript", "Mathematics"],
       imagen: "/projects/logoproyectos.png",
       
       link: "https://github.com/RumiSoftware2/galeria-miniproyectos",
       demo: "https://galeria-miniproyectos.vercel.app/",
       status: "ready",
       features: [
-        "Microservicio en Python",
-        "Frontend React integrado",
-        "Git Actions para CI/CD y trabajo en equipo",
-        "Laboratorio de álgebra lineal"
+        "Integrated React frontend",
+        "Python microservice",
+        "GitHub Actions for CI/CD",
+        "Linear algebra lab"
       ]
     }
     
@@ -114,16 +109,16 @@ function Projects() {
             variants={itemVariants}
           >
             <Code className="w-4 h-4" />
-            Mis Proyectos
+            Selected Work
           </motion.div>
           
           <motion.h2 
             className="text-3xl lg:text-4xl font-bold text-gray-800 dark:text-gray-100 mb-4"
             variants={itemVariants}
           >
-            Proyectos
+            Projects
             <span className="block bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Destacados
+              Highlights
             </span>
           </motion.h2>
           
@@ -131,8 +126,7 @@ function Projects() {
             className="text-base text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed"
             variants={itemVariants}
           >
-            Aquí puedes ver algunos de mis proyectos más importantes, 
-            desarrollados con las tecnologías más modernas del ecosistema web.
+            Selected software and learning projects, from web applications and APIs to interactive mathematics tools.
           </motion.p>
         </motion.div>
 
@@ -176,12 +170,12 @@ function Projects() {
                   {proyecto.status === 'ready' ? (
                     <span className="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-sm font-medium flex items-center gap-1 shadow-sm">
                       <Play className="w-3 h-3" />
-                      Listo
+                      Live
                     </span>
                   ) : (
                     <span className="px-3 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300 rounded-full text-sm font-medium flex items-center gap-1 shadow-sm">
                       <Code className="w-3 h-3" />
-                      En Construcción
+                      In Development
                     </span>
                   )}
                 </div>
@@ -201,7 +195,7 @@ function Projects() {
                 <div className="mb-3">
                   <h4 className="text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1 flex items-center gap-2">
                     <Zap className="w-3 h-3" />
-                    Tecnologías
+                    Technologies
                   </h4>
                   <div className="flex flex-wrap gap-1">
                     {proyecto.tecnologias.map((tech, techIndex) => (
@@ -219,7 +213,7 @@ function Projects() {
                 <div className="mb-3">
                   <h4 className="text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1 flex items-center gap-2">
                     <Shield className="w-3 h-3" />
-                    Características
+                    Highlights
                   </h4>
                   <ul className="space-y-1">
                     {proyecto.features.slice(0, 2).map((feature, featureIndex) => (
@@ -240,7 +234,7 @@ function Projects() {
                     rel="noopener noreferrer"
                   >
                     <Github className="w-3 h-3" />
-                    Código
+                    Source Code
                   </a>
                   {proyecto.status === 'ready' && (
                     <a
@@ -279,14 +273,14 @@ function Projects() {
           viewport={{ once: true }}
         >
           <p className="text-gray-600 dark:text-gray-400 mb-6">
-            ¿Te interesa alguno de estos proyectos o quieres colaborar en algo nuevo?
+            Interested in one of these projects or open to collaborating on something new?
           </p>
           <a
             href="#contacto"
             className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-medium hover:shadow-lg hover:scale-105 transition-all duration-300"
           >
             <Users className="w-5 h-5" />
-            Hablemos de tu proyecto
+            Let's talk about your project
           </a>
         </motion.div>
       </div>

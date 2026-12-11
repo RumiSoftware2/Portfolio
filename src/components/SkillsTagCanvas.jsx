@@ -3,31 +3,27 @@ import { motion } from 'framer-motion';
 import { Search, Sparkles } from 'lucide-react';
 
 const categories = [
-  { id: 'all', label: 'Todas' },
-  { id: 'development', label: 'Desarrollo' },
-  { id: 'data', label: 'Datos e IA' },
-  { id: 'tools', label: 'Herramientas' },
+  { id: 'all', label: 'All skills' },
+  { id: 'development', label: 'Development & APIs' },
+  { id: 'data', label: 'Data & Databases' },
+  { id: 'devops', label: 'DevOps & Testing' },
+  { id: 'documents', label: 'Document Processing' },
 ];
 
 const skillCategories = {
-  python: 'data', stats: 'data', sql: 'data', colab: 'data', mongodb: 'data',
-  databricks: 'data', numpy: 'data', pandas: 'data', jupyter: 'data',
-  react: 'development', java: 'development', javascript: 'development',
-  nodejs: 'development', tailwind: 'development', fastapi: 'development',
-  framer: 'development', express: 'development', vite: 'development',
-  git: 'tools', github: 'tools', vscode: 'tools', codex: 'tools', latex: 'tools',
+  python: 'development', javascript: 'development', react: 'development', fastapi: 'development',
+  'rest-apis': 'development',
+  sql: 'data', postgresql: 'data', 'relational-modeling': 'data', sqlalchemy: 'data',
+  excel: 'data', 'power-bi': 'data', numpy: 'data', sympy: 'data',
+  git: 'devops', github: 'devops', docker: 'devops', airflow: 'devops', pytest: 'devops', alembic: 'devops',
+  'document-processing': 'documents', 'text-extraction': 'documents', jwt: 'documents',
 };
 
 const categoryNames = {
-  development: 'Desarrollo',
-  data: 'Datos e IA',
-  tools: 'Herramientas',
-};
-
-const levelNames = {
-  xl: 'Dominio experto',
-  md: 'Nivel avanzado',
-  sm: 'Nivel competente',
+  development: 'Development & APIs',
+  data: 'Data & Databases',
+  devops: 'DevOps & Testing',
+  documents: 'Document Processing',
 };
 
 function SkillsTagCanvas({ skills }) {
@@ -78,10 +74,10 @@ function SkillsTagCanvas({ skills }) {
           <div>
             <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-blue-700 dark:text-blue-300">
               <Sparkles className="h-4 w-4" />
-              Explora mi stack
+              Explore my technical stack
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-300">
-              Filtra por área o busca una tecnología para conocer mi nivel.
+              Filter by skill area or search for a specific technology.
             </p>
           </div>
 
@@ -91,14 +87,14 @@ function SkillsTagCanvas({ skills }) {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Buscar tecnología..."
-              aria-label="Buscar tecnología"
+              placeholder="Search skills..."
+              aria-label="Search skills"
               className="w-full rounded-xl border border-gray-200 bg-white/90 py-2.5 pl-10 pr-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-blue-400 focus:ring-4 focus:ring-blue-500/10 dark:border-gray-600 dark:bg-gray-900/70 dark:text-gray-100 dark:focus:border-blue-500"
             />
           </label>
         </div>
 
-        <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filtrar tecnologías por área">
+        <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter skills by area">
           {categories.map((category) => {
             const isActive = activeCategory === category.id;
             return (
@@ -120,10 +116,10 @@ function SkillsTagCanvas({ skills }) {
 
       <div className="p-5 sm:p-7">
         <div className="mb-4 flex items-center justify-between text-xs font-medium text-gray-500 dark:text-gray-400" aria-live="polite">
-          <span>{filteredSkills.length} {filteredSkills.length === 1 ? 'tecnología' : 'tecnologías'}</span>
+          <span>{filteredSkills.length} {filteredSkills.length === 1 ? 'skill' : 'skills'}</span>
           {query && (
             <button type="button" onClick={() => setQuery('')} className="rounded px-2 py-1 text-blue-700 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-300 dark:hover:bg-gray-700">
-              Limpiar búsqueda
+              Clear search
             </button>
           )}
         </div>
@@ -145,7 +141,7 @@ function SkillsTagCanvas({ skills }) {
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold text-gray-800 dark:text-gray-100">{skill.name}</span>
                   <span className="mt-0.5 block truncate text-xs text-gray-500 dark:text-gray-400">
-                    {categoryNames[skillCategories[skill.id]]} · {levelNames[skill.weight] || 'Experiencia práctica'}
+                    {categoryNames[skillCategories[skill.id]]}
                   </span>
                 </span>
               </motion.div>
@@ -153,8 +149,8 @@ function SkillsTagCanvas({ skills }) {
           </motion.div>
         ) : (
           <div className="rounded-2xl border border-dashed border-gray-300 px-4 py-10 text-center dark:border-gray-600">
-            <p className="font-medium text-gray-700 dark:text-gray-200">No encontramos esa tecnología</p>
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Prueba otro nombre o limpia la búsqueda.</p>
+            <p className="font-medium text-gray-700 dark:text-gray-200">No skills found</p>
+            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Try another search or clear the current query.</p>
           </div>
         )}
       </div>

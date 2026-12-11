@@ -28,7 +28,7 @@ function Contact() {
         setStatus('success');
         form.reset();
       } else {
-        throw new Error(result.error || 'Error enviando el mensaje');
+        throw new Error(result.error || 'Error sending message');
       }
     } catch (err) {
       console.error(err);
@@ -47,7 +47,7 @@ function Contact() {
     },
     {
       name: 'LinkedIn',
-      url: 'https://www.linkedin.com/public-profile/settings?trk=d_flagship3_profile_self_view_public_profile',
+      url: 'https://www.linkedin.com/in/sebastian-mendoza-duitama-694845203',
       icon: Linkedin,
       color: 'hover:bg-blue-600 hover:text-white'
     },
@@ -101,16 +101,16 @@ function Contact() {
             variants={itemVariants}
           >
             <Mail className="w-4 h-4" />
-            Contacto
+            Contact
           </motion.div>
           
           <motion.h2 
             className="text-4xl lg:text-5xl font-bold text-gray-800 dark:text-gray-100 mb-6"
             variants={itemVariants}
           >
-            Hablemos de tu
+            Let's talk about your
             <span className="block bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              próximo proyecto
+              next opportunity
             </span>
           </motion.h2>
           
@@ -118,8 +118,7 @@ function Contact() {
             className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed"
             variants={itemVariants}
           >
-            ¿Tienes una idea interesante? ¿Necesitas un desarrollador para tu proyecto? 
-            Estoy aquí para ayudarte a hacer realidad tus ideas.
+            Looking for entry-level IT support, Help Desk Level 1, or application support? I’d be glad to hear from you.
           </motion.p>
         </motion.div>
 
@@ -133,24 +132,39 @@ function Contact() {
           {/* Contact Information */}
           <motion.div variants={itemVariants} className="space-y-8">
             <div>
-              <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">Información de Contacto</h3>
+              <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">Contact Information</h3>
               <p className="text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
-                Puedes contactarme directamente a través el formulario o 
-                también puedes encontrarme en mis redes sociales donde comparto contenido sobre desarrollo web y Matemáticas.
+                Use the form to get in touch, or connect with me through my professional and project profiles.
               </p>
             </div>
 
             {/* Contact Details */}
             <div className="space-y-6">
-              {/* Email removed */}
-              {/* Ubicación se mantiene */}
+              <a href="mailto:smendowork@gmail.com" className="flex items-center gap-4 rounded-xl border border-blue-100 bg-blue-50 p-4 transition hover:border-blue-300 dark:border-blue-800 dark:bg-blue-900/20 dark:hover:border-blue-600">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600">
+                  <Mail className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <p className="font-medium text-gray-800 dark:text-gray-200">Email</p>
+                  <p className="text-gray-600 dark:text-gray-400">smendowork@gmail.com</p>
+                </div>
+              </a>
+              <a href="tel:+573108517957" className="flex items-center gap-4 rounded-xl border border-indigo-100 bg-indigo-50 p-4 transition hover:border-indigo-300 dark:border-indigo-800 dark:bg-indigo-900/20 dark:hover:border-indigo-600">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600">
+                  <Phone className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <p className="font-medium text-gray-800 dark:text-gray-200">Phone</p>
+                  <p className="text-gray-600 dark:text-gray-400">+57 310 851 7957</p>
+                </div>
+              </a>
               <div className="flex items-center gap-4 p-4 rounded-xl bg-purple-50 dark:bg-purple-900/20 border border-purple-100 dark:border-purple-800">
                 <div className="w-12 h-12 rounded-xl bg-purple-500 flex items-center justify-center">
                   <MapPin className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <p className="font-medium text-gray-800 dark:text-gray-200">Ubicación</p>
-                  <p className="text-gray-600 dark:text-gray-400">Disponible para proyectos en Bogotá y remotos</p>
+                  <p className="font-medium text-gray-800 dark:text-gray-200">Location</p>
+                  <p className="text-gray-600 dark:text-gray-400">Bogotá, Colombia · Open to remote roles</p>
                 </div>
               </div>
               {/* WhatsApp button removed */}
@@ -158,7 +172,7 @@ function Contact() {
 
             {/* Social Links */}
             <div>
-              <h4 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4">Sígueme en redes sociales</h4>
+              <h4 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4">Connect with me</h4>
               <div className="flex gap-4">
                 {socialLinks.map((social) => (
                   <motion.a
@@ -166,6 +180,7 @@ function Contact() {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={social.name}
                     className={`w-16 h-16 rounded-xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-400 transition-all duration-300 ${social.color}`}
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.95 }}
@@ -183,58 +198,58 @@ function Contact() {
               onSubmit={handleSubmit}
               className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 space-y-6"
             >
-              <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">Envíame un mensaje</h3>
+              <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">Send me a message</h3>
               
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Nombre completo
+                    Full name
                   </label>
                   <input
                     type="text"
                     name="name"
                     required
                     className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
-                    placeholder="Tu nombre completo"
+                    placeholder="Your full name"
                   />
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Correo electrónico
+                    Email address
                   </label>
                   <input
                     type="email"
                     name="email"
                     required
                     className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
-                    placeholder="tunombre@email.com"
+                    placeholder="you@example.com"
                   />
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Asunto
+                    Subject
                   </label>
                   <input
                     type="text"
                     name="subject"
                     required
                     className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
-                    placeholder="¿En qué puedo ayudarte?"
+                    placeholder="How can I help?"
                   />
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    Mensaje
+                    Message
                   </label>
                   <textarea
                     name="message"
                     required
                     rows="5"
                     className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-none bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
-                    placeholder="Cuéntame sobre tu proyecto..."
+                    placeholder="Tell me about the opportunity or project..."
                   ></textarea>
                 </div>
               </div>
@@ -253,12 +268,12 @@ function Contact() {
                 {loading ? (
                   <>
                     <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    Enviando...
+                    Sending...
                   </>
                 ) : (
                   <>
                     <Send className="w-5 h-5" />
-                    Enviar Mensaje
+                    Send Message
                   </>
                 )}
               </motion.button>
@@ -274,7 +289,7 @@ function Contact() {
                   >
                     <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />
                     <p className="text-green-700 dark:text-green-300 font-medium">
-                      ¡Mensaje enviado correctamente! Te responderé pronto.
+                      Message sent successfully. I’ll get back to you soon.
                     </p>
                   </motion.div>
                 )}
@@ -287,7 +302,7 @@ function Contact() {
                   >
                     <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400" />
                     <p className="text-red-700 dark:text-red-300 font-medium">
-                      Ocurrió un error al enviar. Intenta de nuevo o contáctame directamente.
+                      Something went wrong. Please try again or contact me directly.
                     </p>
                   </motion.div>
                 )}

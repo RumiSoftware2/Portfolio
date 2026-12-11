@@ -1,9 +1,7 @@
 import { motion } from 'framer-motion';
-import { Briefcase, Code } from 'lucide-react';
+import { Briefcase } from 'lucide-react';
 import ExperienceCarousel from '../components/ExperienceCarousel';
-import SkillsTagCanvas from '../components/SkillsTagCanvas';
 import { experienceItems } from '../data/experience';
-import { skills } from '../data/skills';
 
 function Experience() {
   const containerVariants = {
@@ -49,25 +47,25 @@ function Experience() {
             variants={itemVariants}
           >
             <Briefcase className="w-4 h-4" />
-            Trayectoria Profesional
+            Career & Education
           </motion.div>
 
           <motion.h2
             className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-6"
             variants={itemVariants}
           >
-            Experiencia
+            Experience
           </motion.h2>
 
           <motion.p
             className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed"
             variants={itemVariants}
           >
-            Mi recorrido académico y profesional en tecnología y matemáticas.
+            A blend of customer-facing work, teaching, software projects, and ongoing studies in technology and mathematics.
           </motion.p>
         </motion.div>
 
-        {/* Timeline Section (now Carousel) */}
+        {/* Career and education timeline */}
         <motion.div
           className="mb-12"
           variants={itemVariants}
@@ -78,58 +76,6 @@ function Experience() {
           <ExperienceCarousel items={experienceItems} />
         </motion.div>
 
-        {/* Separator */}
-        <motion.div
-          className="my-20 flex items-center gap-4"
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-        >
-          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-blue-400 to-transparent dark:via-blue-600"></div>
-          <div className="text-gray-500 dark:text-gray-400 text-sm font-semibold px-4">Stack Tecnológico</div>
-          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-blue-400 to-transparent dark:via-blue-600"></div>
-        </motion.div>
-
-        {/* Skills Section Header */}
-        <motion.div
-          className="text-center mb-12"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <motion.div
-            className="inline-flex items-center gap-2 px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium mb-6"
-            variants={itemVariants}
-          >
-            <Code className="w-4 h-4" />
-            Habilidades
-          </motion.div>
-
-          <motion.h3
-            className="text-3xl lg:text-4xl font-bold text-gray-800 dark:text-gray-100 mb-4"
-            variants={itemVariants}
-          >
-            Herramientas y Tecnologías
-          </motion.h3>
-
-          <motion.p
-            className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto"
-            variants={itemVariants}
-          >
-            Tecnologías que utilizo en mis proyectos, desde frontend hasta data science.
-          </motion.p>
-        </motion.div>
-
-        {/* Skills Tag Canvas */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={itemVariants}
-        >
-          <SkillsTagCanvas skills={skills} />
-        </motion.div>
       </div>
     </section>
   );

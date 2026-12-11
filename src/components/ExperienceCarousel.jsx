@@ -110,7 +110,7 @@ function ExperienceCarousel({ items }) {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onKeyDown={handleKeyDown}
-      aria-label="Carrusel de experiencia. Usa las flechas del teclado izquierda y derecha para navegar."
+      aria-label="Experience timeline. Use the left and right arrow keys to navigate."
     >
       {/* 1. Línea Horizontal y Nodos */}
       <div className="relative w-full max-w-xl mx-auto mb-12 px-6">
@@ -135,7 +135,7 @@ function ExperienceCarousel({ items }) {
                 key={item.id}
                 onClick={() => jumpTo(index)}
                 className="flex flex-col items-center focus:outline-none group"
-                aria-label={`Ver: ${item.title}`}
+                aria-label={`View: ${item.title}`}
                 aria-current={isActive ? 'true' : 'false'}
               >
                 <div
@@ -202,13 +202,13 @@ function ExperienceCarousel({ items }) {
               ? 'opacity-40 cursor-not-allowed'
               : 'hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 hover:scale-105 active:scale-95'
           }`}
-          aria-label="Experiencia anterior"
+          aria-label="Previous experience"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
 
         {/* Puntos Indicadores */}
-        <div className="flex gap-2" role="group" aria-label="Seleccionar experiencia">
+        <div className="flex gap-2" role="group" aria-label="Select experience">
           {items.map((_, index) => (
             <button
               key={index}
@@ -218,7 +218,7 @@ function ExperienceCarousel({ items }) {
                   ? 'bg-blue-600 dark:bg-blue-400 w-6'
                   : 'bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500'
               }`}
-              aria-label={`Ir al slide ${index + 1}`}
+              aria-label={`Go to experience ${index + 1}`}
               aria-current={index === activeIndex ? 'true' : 'false'}
             />
           ))}
@@ -233,7 +233,7 @@ function ExperienceCarousel({ items }) {
               ? 'opacity-40 cursor-not-allowed'
               : 'hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 hover:scale-105 active:scale-95'
           }`}
-          aria-label="Experiencia siguiente"
+          aria-label="Next experience"
         >
           <ChevronRight className="w-5 h-5" />
         </button>
@@ -243,22 +243,22 @@ function ExperienceCarousel({ items }) {
           onClick={() => setIsManuallyPaused((paused) => !paused)}
           disabled={reduceMotion || items.length < 2}
           className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-blue-200 bg-white px-4 text-sm font-semibold text-blue-700 shadow-sm transition hover:border-blue-400 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-800 dark:text-blue-300 dark:hover:border-blue-500 dark:hover:bg-gray-700 dark:focus-visible:ring-offset-gray-900"
-          aria-label={reduceMotion ? 'Reproducción automática desactivada por preferencia de movimiento reducido' : isManuallyPaused ? 'Reanudar reproducción automática' : 'Pausar reproducción automática'}
+          aria-label={reduceMotion ? 'Automatic playback is disabled by your reduced motion preference' : isManuallyPaused ? 'Resume automatic playback' : 'Pause automatic playback'}
           aria-pressed={isManuallyPaused || reduceMotion}
-          title={reduceMotion ? 'Desactivada por tu preferencia de movimiento reducido' : undefined}
+          title={reduceMotion ? 'Disabled by your reduced motion preference' : undefined}
         >
           {isManuallyPaused || reduceMotion ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
-          <span>{reduceMotion ? 'Automático desactivado' : isManuallyPaused ? 'Reanudar' : 'Pausar'}</span>
+          <span>{reduceMotion ? 'Auto disabled' : isManuallyPaused ? 'Resume' : 'Pause'}</span>
         </button>
       </div>
       <p className="mt-3 text-center text-xs text-gray-500 dark:text-gray-400" aria-live="polite">
         {reduceMotion
-          ? 'La reproducción automática está desactivada según tu preferencia de movimiento.'
+          ? 'Automatic playback is disabled by your reduced motion preference.'
           : isManuallyPaused
-            ? 'Presentación pausada. Puedes seguir explorando manualmente.'
+            ? 'Timeline paused. You can continue exploring manually.'
             : isHovered
-              ? 'Pasa el cursor fuera de la experiencia para reanudar el avance automático.'
-              : 'Avance automático cada 7 segundos · también puedes elegir una experiencia.'}
+              ? 'Move the pointer away to resume automatic playback.'
+              : 'Auto-advances every 7 seconds · select any point to jump to an experience.'}
       </p>
     </div>
   );

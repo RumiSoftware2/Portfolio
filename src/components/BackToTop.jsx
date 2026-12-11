@@ -25,7 +25,7 @@ function BackToTop() {
         <motion.button
           onClick={scrollToTop}
           className="fixed bottom-8 right-8 p-4 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-2xl hover:shadow-3xl transition-all duration-300 z-50 group"
-          aria-label="Volver arriba"
+          aria-label="Back to top"
           initial={{ opacity: 0, scale: 0.5, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.5, y: 20 }}
