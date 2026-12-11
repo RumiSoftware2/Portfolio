@@ -112,57 +112,33 @@ function ExperienceCarousel({ items }) {
       onKeyDown={handleKeyDown}
       aria-label="Experience timeline. Use the left and right arrow keys to navigate."
     >
-      {/* 1. Línea Horizontal y Nodos */}
-      <div className="relative w-full max-w-xl mx-auto mb-12 px-6">
-        {/* Línea base gris */}
-        <div className="absolute top-4 left-6 right-6 h-0.5 bg-gray-200 dark:bg-gray-700 -z-10" />
-
-        {/* Línea de progreso coloreada */}
-        <div
-          className="absolute top-4 left-6 h-0.5 bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-500 -z-10 transition-all duration-300 ease-out"
-          style={{
-            width: `${items.length > 1 ? (activeIndex / (items.length - 1)) * 100 : 0}%`,
-            maxWidth: 'calc(100% - 3rem)',
-          }}
-        />
-
-        {/* Nodos */}
-        <div className="flex justify-between items-center relative z-10">
-          {items.map((item, index) => {
-            const isActive = index === activeIndex;
-            return (
-              <button
-                key={item.id}
-                onClick={() => jumpTo(index)}
-                className="flex flex-col items-center focus:outline-none group"
-                aria-label={`View: ${item.title}`}
-                aria-current={isActive ? 'true' : 'false'}
-              >
-                <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
-                    isActive
-                      ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white scale-125 ring-4 ring-blue-500/20 dark:ring-blue-400/30'
-                      : 'bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-700 text-gray-500 dark:text-gray-400 group-hover:border-blue-500 dark:group-hover:border-blue-400 group-hover:scale-105'
-                  }`}
-                >
-                  <span className="text-xs font-bold">{index + 1}</span>
-                </div>
-                <span
-                  className={`text-xs mt-2 font-semibold absolute top-8 transition-colors duration-300 ${
-                    isActive
-                      ? 'text-blue-600 dark:text-blue-400 font-bold'
-                      : 'text-gray-400 dark:text-gray-500'
-                  }`}
-                >
-                  {item.period}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+      {/* Experience selector: responsive cards keep every date readable */}
+      <div className="mb-8 grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" role="group" aria-label="Choose an experience">
+        {items.map((item, index) => {
+          const isActive = index === activeIndex;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => jumpTo(index)}
+              className={`min-h-[76px] rounded-xl border p-3 text-left transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900 ${isActive
+                ? 'border-blue-500 bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-lg shadow-blue-600/20'
+                : 'border-gray-200 bg-white/80 text-gray-700 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md dark:border-gray-700 dark:bg-gray-800/80 dark:text-gray-200 dark:hover:border-blue-500'}`}
+              aria-label={`View experience ${index + 1}: ${item.title}, ${item.period}`}
+              aria-current={isActive ? 'step' : undefined}
+            >
+              <span className={`mb-1 block text-[10px] font-bold uppercase tracking-wider sm:text-xs ${isActive ? 'text-blue-100' : 'text-blue-600 dark:text-blue-300'}`}>
+                Experience {String(index + 1).padStart(2, '0')}
+              </span>
+              <span className="block break-words text-xs font-semibold leading-snug sm:text-sm">
+                {item.period}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* 2. Tarjeta del Slide Activo */}
+      {/* Current experience details */}
       <div className="relative w-full min-h-[180px] md:min-h-[200px] flex items-center justify-center px-4 overflow-hidden py-4">
         <AnimatePresence initial={false} custom={direction} mode="wait">
           {currentItem && (
@@ -180,6 +156,9 @@ function ExperienceCarousel({ items }) {
               className="w-full max-w-2xl bg-white dark:bg-gray-800 p-6 md:p-8 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-xl hover:shadow-2xl transition-shadow duration-300 cursor-grab active:cursor-grabbing select-none"
               aria-live={autoPlayActive ? 'off' : 'polite'}
             >
+              <p className="mb-2 text-sm font-semibold text-blue-600 dark:text-blue-400">
+                {currentItem.period}
+              </p>
               <h3 className="text-xl md:text-2xl font-extrabold text-gray-800 dark:text-gray-100 mb-4 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent leading-snug">
                 {currentItem.title}
               </h3>
