@@ -82,7 +82,7 @@ function Contact() {
   };
 
   return (
-    <section id="contacto" className="py-20 bg-white dark:bg-gray-900 relative overflow-hidden">
+    <section id="contacto" className="py-20 bg-white/62 dark:bg-gray-900/70 relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-blue-50/30 via-transparent to-purple-50/30 dark:from-blue-900/20 dark:via-transparent dark:to-purple-900/20"></div>
       <div className="absolute top-20 right-10 w-64 h-64 bg-blue-200/20 rounded-full blur-3xl dark:bg-blue-600/10"></div>
@@ -118,7 +118,7 @@ function Contact() {
             className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed"
             variants={itemVariants}
           >
-            Looking for entry-level IT support, Help Desk Level 1, or application support? I’d be glad to hear from you.
+            Looking for an entry-level Data Analyst? I’d be glad to discuss how my academic and personal projects with Python, SQL, Excel, and Power BI can support your team.
           </motion.p>
         </motion.div>
 

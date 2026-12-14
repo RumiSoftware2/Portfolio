@@ -17,7 +17,6 @@ function Navbar() {
 
   const navItems = [
     { id: 'inicio', label: 'Home' },
-    { id: 'experiencia', label: 'Experience' },
     { id: 'proyectos', label: 'Projects' },
     { id: 'contacto', label: 'Contact' }
   ];

@@ -1,7 +1,7 @@
 import Navbar from './components/Navbar';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
-import Experience from './pages/Experience';
+import MathGraphBackground from './components/MathGraphBackground';
 import fotoPerfil from './assets/foto-perfil.png';
 import { motion } from 'framer-motion';
 import { Github, Youtube, Linkedin } from 'lucide-react';
@@ -44,9 +44,10 @@ const heroVariants = {
 
 function App() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <div className="relative isolate min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       <Navbar />
-      <main className="pt-20">
+      <MathGraphBackground />
+      <main className="relative z-10 pt-20">
         {/* HERO SECTION */}
         <section id="inicio" className="relative overflow-hidden py-10 px-2 md:py-16 md:px-4">
           <div className="absolute inset-0 bg-gradient-to-br from-blue-600/10 via-purple-600/10 to-indigo-600/10 dark:from-blue-600/5 dark:via-purple-600/5 dark:to-indigo-600/5"></div>
@@ -76,7 +77,7 @@ function App() {
               custom={2}
             >
               <motion.h1
-                className="text-2xl xs:text-3xl sm:text-4xl md:text-6xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent leading-tight"
+                className="text-xl xs:text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent leading-tight"
                 variants={heroVariants}
                 custom={2.2}
               >
@@ -87,16 +88,16 @@ function App() {
                 variants={heroVariants}
                 custom={2.3}
               >
-                Entry-Level IT Support · Help Desk Level 1 · Application Support
+                Entry-Level Data Analyst · Python · SQL · Power BI
               </motion.p>
               <motion.p
                 className="text-base xs:text-lg text-gray-700 dark:text-gray-300 max-w-xs md:max-w-xl leading-relaxed"
                 variants={heroVariants}
                 custom={2.5}
               >
-                Software Development Technologist and Systems Engineering student with 4+ years of customer-facing experience. I build Python and React applications and REST APIs, and bring clear communication, analytical thinking, and structured problem-solving to IT support.
+                I’m a Software Development Technologist from SENA and currently study Systems Engineering at Fundación Universitaria del Área Andina and Mathematics Education at the National Pedagogical University. I’m beginning my career in data analytics and haven’t yet held a formal Data Analyst role. Through academic and personal projects, I’m developing practical skills in Python, SQL, Excel, Power BI, and data visualization. My 4+ years in customer-facing roles have strengthened my communication and problem-solving skills.
               </motion.p>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Bogotá, Colombia · English: B1 certified · Open to remote roles</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Bogotá, Colombia · English: B1 certified · Open to entry-level opportunities</p>
               <a
                 href="#contacto"
                 className="inline-flex items-center rounded-full bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3 font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
@@ -131,10 +132,7 @@ function App() {
           </div>
         </section>
 
-        {/* EXPERIENCE */}
-        <Experience />
-
-        {/* PROYECTOS */}
+        {/* PROJECTS */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -144,7 +142,7 @@ function App() {
           <Projects />
         </motion.div>
 
-        {/* CONTACTO */}
+        {/* CONTACT */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}

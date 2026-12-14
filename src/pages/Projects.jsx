@@ -90,7 +90,7 @@ function Projects() {
   };
 
   return (
-    <section id="proyectos" className="py-12 bg-gray-50 dark:bg-gray-900 relative overflow-hidden">
+    <section id="proyectos" className="py-12 bg-gray-50/60 dark:bg-gray-900/70 relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-blue-50/30 via-transparent to-purple-50/30 dark:from-blue-900/20 dark:via-transparent dark:to-purple-900/20"></div>
       <div className="absolute top-20 right-10 w-72 h-72 bg-blue-300/20 rounded-full blur-3xl dark:bg-blue-600/10"></div>
@@ -126,7 +126,7 @@ function Projects() {
             className="text-base text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed"
             variants={itemVariants}
           >
-            Selected software and learning projects, from web applications and APIs to interactive mathematics tools.
+            Academic and personal projects where I’m developing practical data analysis skills alongside Python applications, APIs, and interactive mathematics tools.
           </motion.p>
         </motion.div>
 
